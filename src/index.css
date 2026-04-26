@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-bookman: "Libre Baskerville", "Bookman Old Style", "Georgia", "Times New Roman", serif;
+  --color-akatsuki-red: #8B0000;
+  --color-akatsuki-black: #000000;
+  --color-rinnegan-purple: #B19CD9;
+}
+
+@layer base {
+  body {
+    @apply text-white font-bookman overflow-x-hidden;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/tsukoyomi.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.shuriken {
+  animation: spin-slow 3s linear infinite;
+}
+
+.rinnegan-glow {
+  box-shadow: 0 0 20px 5px rgba(177, 156, 217, 0.4);
+}
+
+.akatsuki-cloud {
+  filter: drop-shadow(0 0 8px rgba(255, 0, 0, 0.6));
+}
