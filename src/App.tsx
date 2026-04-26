@@ -9,6 +9,8 @@ import { Sparkles, X, Instagram, Phone, Send, Info } from 'lucide-react';
 import { cn } from './lib/utils';
 import { submitResponse } from './lib/firebase';
 
+import nagatoImg from './assets/nagato.jpg';
+
 // --- Specialized Components ---
 
 const AkatsukiCloud = ({ className, ...props }: React.SVGProps<SVGSVGElement>) => (
@@ -52,7 +54,7 @@ const Shuriken = ({ style }: { style: React.CSSProperties; key?: React.Key }) =>
 const NagatoIcon = ({ className }: { className?: string }) => (
   <div className={cn("relative w-32 h-32 rounded-full border-4 border-[#B19CD9] rinnegan-glow overflow-hidden mb-6", className)}>
     <img 
-      src="/nagato.jpg" 
+      src={nagatoImg} 
       alt="Nagato" 
       className="w-full h-full object-cover"
       referrerPolicy="no-referrer"
