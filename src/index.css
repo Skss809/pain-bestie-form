@@ -10,11 +10,7 @@
 
 @layer base {
   body {
-    @apply text-white font-bookman overflow-x-hidden;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('./assets/tsukoyomi.jpg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+    @apply text-white font-bookman overflow-x-hidden bg-black;
   }
 }
 

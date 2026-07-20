@@ -10,6 +10,7 @@ import { cn } from './lib/utils';
 import { submitResponse } from './lib/firebase';
 
 import nagatoImg from './assets/nagato.jpg';
+import tsukuyomiVideo from './assets/infinite-tsukuyomi-naruto.960x540.mp4';
 
 // --- Specialized Components ---
 
@@ -30,21 +31,21 @@ const AkatsukiCloud = ({ className, ...props }: React.SVGProps<SVGSVGElement>) =
   </svg>
 );
 
-const Shuriken = ({ style }: { style: React.CSSProperties; key?: React.Key }) => (
+const Shuriken = ({ style, speed, delay }: { style: React.CSSProperties; speed: number; delay: number; key?: React.Key }) => (
   <motion.div
     style={style}
     className="absolute pointer-events-none opacity-20"
-    initial={{ y: -100, rotate: 0 }}
+    initial={{ y: '-10vh', rotate: 0 }}
     animate={{
       rotate: 360,
-      y: ['0vh', '110vh'],
+      y: '110vh',
     }}
     transition={{
       rotate: { duration: 4, repeat: Infinity, ease: "linear" },
-      y: { duration: 15 + Math.random() * 10, repeat: Infinity, ease: "linear", delay: Math.random() * 10 }
+      y: { duration: speed, repeat: Infinity, ease: "linear", delay: delay }
     }}
   >
-    <svg width="40" height="40" viewBox="0 0 100 100" fill="gray">
+    <svg width="30" height="30" viewBox="0 0 100 100" fill="gray">
       <path d="M50 0 L60 40 L100 50 L60 60 L50 100 L40 60 L0 50 L40 40 Z" />
       <circle cx="50" cy="50" r="10" fill="darkred" />
     </svg>
@@ -99,15 +100,16 @@ export default function App() {
   const [loading, setLoading] = useState(false);
 
   // Background shurikens
-  const [shurikens, setShurikens] = useState<{ id: number; style: any }[]>([]);
+  const [shurikens, setShurikens] = useState<{ id: number; style: any; speed: number; delay: number }[]>([]);
   useEffect(() => {
     setShurikens(Array.from({ length: 15 }).map((_, i) => ({
       id: i,
       style: {
-        top: `${Math.random() * 100}%`,
         left: `${Math.random() * 100}%`,
-        scale: 0.5 + Math.random(),
-      }
+        scale: 0.3 + Math.random() * 0.5,
+      },
+      speed: 12 + Math.random() * 15,
+      delay: -Math.random() * 25,
     })));
   }, []);
 
@@ -183,7 +185,7 @@ export default function App() {
   const extrovertQuestions = [
     "", // index 0
     "", // index 1
-    "How many friends do you actually have? (A simple count will do)",
+    "How many friends do you actually have? (Just a rough estimate is fine)",
     "To whom do you talk daily to share all your feelings and hustle?",
     "When you feel alone, to whom do you talk, or what do you do to remove loneliness?",
     "What does a bestie mean to you?"
@@ -197,9 +199,23 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-6 relative overflow-hidden">
+      {/* Background Video */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none z-0"
+      >
+        <source src={tsukuyomiVideo} type="video/mp4" />
+      </video>
+      
+      {/* Overlay to darken and add dramatic depth */}
+      <div className="absolute inset-0 bg-black/65 backdrop-blur-[1px] pointer-events-none z-0" />
+
       {/* Background Shurikens */}
       {shurikens.map(s => (
-        <Shuriken key={s.id} style={s.style} />
+        <Shuriken key={s.id} style={s.style} speed={s.speed} delay={s.delay} />
       ))}
 
       <AnimatePresence mode="wait">
@@ -216,10 +232,10 @@ export default function App() {
               <NagatoIcon />
             </div>
             <h1 className="text-4xl md:text-5xl font-bold mb-6 text-red-100 drop-shadow-lg tracking-tight">
-              Pain's Bestie Form
+              Pain's Bestie Agreement
             </h1>
             <p className="text-xl mb-10 text-red-200">
-              "Do you want to be Pain’s best friend?"
+              "Do you want to be Pain's Bestie? "
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <motion.button
@@ -229,7 +245,7 @@ export default function App() {
                 className="relative group px-12 py-4 bg-red-600 rounded-full font-bold text-lg"
               >
                 <AkatsukiCloud className="absolute -top-6 -left-6 w-12 h-12 text-red-800 opacity-50 group-hover:opacity-100 transition-opacity" />
-                Yes, I seek true peace.
+                Yes, I do I think
               </motion.button>
               <motion.button
                 whileHover={{ scale: 1.05 }}
@@ -276,7 +292,7 @@ export default function App() {
                   😈
                 </div>
                 <span className="font-bold text-xl">Extrovert</span>
-                <p className="text-sm text-red-400">Speaker of truths to the masses.</p>
+                <p className="text-sm text-red-400">Speaker against everything </p>
               </motion.button>
             </div>
           </motion.div>
@@ -414,8 +430,8 @@ export default function App() {
                 <Sparkles className="w-12 h-12 text-green-400" />
               </div>
             </div>
-            <h1 className="text-4xl font-bold text-white mb-4 italic">The Cycle of Hatred Ends.</h1>
-            <p className="text-xl text-red-200">Your application has been received. Wait for the invitation.</p>
+            <h1 className="text-3xl font-bold text-white mb-4 italic">Your response is submitted successfully.</h1>
+            <p className="text-xl text-red-200">I'll tell you if you can be my bestie or not 😅</p>
           </motion.div>
         )}
 
